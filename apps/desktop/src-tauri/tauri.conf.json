@@ -1,0 +1,30 @@
+{
+  "build": {
+    "beforeBuildCommand": "npm run build",
+    "beforeDevCommand": "npm run dev",
+    "devPath": "http://localhost:1420",
+    "distDir": "../dist"
+  },
+  "package": {
+    "productName": "Attendance Desktop",
+    "version": "0.1.0"
+  },
+  "tauri": {
+    "allowlist": {
+      "http": {
+        "all": true
+      },
+      "shell": {
+        "all": false
+      }
+    },
+    "windows": [
+      {
+        "title": "Attendance Desktop",
+        "width": 1200,
+        "height": 760,
+        "resizable": true
+      }
+    ]
+  }
+}

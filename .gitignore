@@ -1,0 +1,40 @@
+# --- Node ---
+node_modules/
+apps/desktop/dist/
+
+# --- Rust / Tauri ---
+apps/desktop/src-tauri/target/
+
+# --- Python ---
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+
+# --- SQLite databases ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- IDE / Editor ---
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Environment ---
+.env
+.env.*
+
+# --- Logs ---
+*.log

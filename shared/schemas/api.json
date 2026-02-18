@@ -1,0 +1,75 @@
+{
+  "service": "attendance-backend",
+  "version": "0.1.0",
+  "endpoints": {
+    "POST /api/health": {
+      "response": {"status": "ok"}
+    },
+    "POST /api/session/create": {
+      "request": {
+        "professorId": "string",
+        "classroomId": "string",
+        "durationMinutes": 45,
+        "allowedBssids": ["aa:bb:cc:dd:ee:ff"],
+        "location": {
+          "centerLat": 0.0,
+          "centerLon": 0.0,
+          "radiusMeters": 80
+        },
+        "activity": {
+          "question": "string",
+          "options": ["A", "B", "C", "D"],
+          "correctOption": "A"
+        }
+      },
+      "response": {
+        "sessionToken": "string",
+        "expiresAt": "2026-02-18T10:00:00Z"
+      }
+    },
+    "POST /api/enroll": {
+      "request": {
+        "studentId": "string",
+        "name": "string",
+        "frames": ["data:image/jpeg;base64,..."]
+      },
+      "response": {
+        "studentId": "string",
+        "embeddingSize": 128,
+        "status": "ENROLLED"
+      }
+    },
+    "POST /api/attendance/start": {
+      "request": {
+        "studentId": "string",
+        "sessionToken": "string"
+      },
+      "response": {
+        "sessionToken": "string",
+        "question": "string",
+        "options": ["A", "B", "C", "D"]
+      }
+    },
+    "POST /api/attendance/verify": {
+      "request": {
+        "studentId": "string",
+        "sessionToken": "string",
+        "frames": ["data:image/jpeg;base64,..."],
+        "activityAnswer": "A"
+      },
+      "response": {
+        "status": "PRESENT",
+        "confidence": 82.5,
+        "breakdown": {
+          "identity": 0.8,
+          "liveness": 0.7,
+          "wifi": 0.9,
+          "location": 0.5,
+          "motion": 0.7,
+          "activity": 1.0
+        },
+        "notes": ["Wi-Fi detected", "GPS unavailable"]
+      }
+    }
+  }
+}

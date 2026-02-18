@@ -1,0 +1,262 @@
+:root {
+  color-scheme: light;
+  font-family: "Trebuchet MS", "Candara", "Calibri", sans-serif;
+  background: radial-gradient(circle at top, #f2f5ff, #dfe7ff 45%, #c6d4ff 100%);
+  color: #101423;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #101423, #1f2748);
+  color: #f6f7ff;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(10, 18, 40, 0.25);
+}
+
+.hero h1 {
+  margin: 0 0 6px 0;
+  font-size: 28px;
+}
+
+.hero p {
+  margin: 0;
+  opacity: 0.8;
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(23, 36, 69, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-muted {
+  background: #f8f9ff;
+  box-shadow: none;
+  border: 1px dashed #c7d2f6;
+}
+
+.panel-video video {
+  width: 100%;
+  border-radius: 12px;
+  background: #0f1427;
+  min-height: 240px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  color: #1d2340;
+}
+
+input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #c6cfee;
+  font-size: 14px;
+}
+
+select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #c6cfee;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+button {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: none;
+  background: #1f50ff;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.ghost {
+  background: transparent;
+  color: #1f50ff;
+  border: 1px solid #1f50ff;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.field {
+  flex: 1 1 140px;
+}
+
+.pose-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #394067;
+}
+
+.result {
+  padding: 12px;
+  background: #f3f6ff;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.subtle {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #5b668a;
+}
+
+.detection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.detection-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e3e9ff;
+}
+
+.detection-item.detection-ok {
+  border-color: #bfe7cb;
+  background: #f1fbf4;
+}
+
+.detection-item.detection-warn {
+  border-color: #ffe2b5;
+  background: #fff6e6;
+}
+
+.detection-item.detection-error {
+  border-color: #f4b7b7;
+  background: #ffecec;
+}
+
+.detection-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #4a547a;
+  font-weight: 700;
+}
+
+.detection-value {
+  font-weight: 700;
+  color: #1f50ff;
+}
+
+.detection-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.note {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fff4e8;
+  color: #8b4d00;
+  font-weight: 600;
+}
+
+.pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pill-info {
+  background: #eef1ff;
+  color: #2b3aa8;
+}
+
+.pill-warn {
+  background: #fff2e0;
+  color: #8f5500;
+}
+
+.pill-ok {
+  background: #e7f8ed;
+  color: #1a7a3b;
+}
+
+.pill-error {
+  background: #ffe5e5;
+  color: #9b1c1c;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  text-align: left;
+  padding: 10px 12px;
+  background: #f4f6ff;
+  color: #1d2340;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+
+.option-selected {
+  border-color: #1f50ff;
+  background: #eaf0ff;
+}
+
+.question-text {
+  margin: 0;
+  font-weight: 600;
+}
